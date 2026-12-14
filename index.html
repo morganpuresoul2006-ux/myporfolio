@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Speak — Real Talk. Deeper Connections.</title>
+<meta name="description" content="Stories about love, relationships, dating and the psychology of being human.">
+<meta property="og:title" content="Heart Speak">
+<meta property="og:description" content="Real talk about love, relationships and being human.">
+<meta name="theme-color" content="#101014">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#101014}
+.hs{--bg:#101014;--card:#1C1B24;--coral:#FF7185;--lav:#B99AFF;--peach:#FFBD96;--mint:#9CE0C0;--white:#F7F2F5;
+  background:var(--bg);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;overflow:hidden;position:relative}
+.hs *{box-sizing:border-box;margin:0;padding:0}
+.hs a{color:inherit;text-decoration:none}
+.hs .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hs h1,.hs h2,.hs h3{font-family:'Playfair Display',Georgia,serif;line-height:1.05}
+
+/* NAV */
+.hs nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.hs .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:26px}
+.hs .logo span{color:var(--coral)}
+.hs .links{display:flex;gap:30px;align-items:center}
+.hs .links a.l{font-weight:700;font-size:14px;position:relative;padding-bottom:4px}
+.hs .links a.l::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--coral);transition:width .35s}
+.hs .links a.l:hover::after{width:100%}
+.hs .pill{background:var(--white);color:var(--bg)!important;font-weight:700;font-size:14px;padding:10px 22px;border-radius:999px;transition:.3s;display:inline-block}
+.hs .pill:hover{background:var(--coral);transform:translateY(-2px)}
+
+/* HERO */
+.hs .hero{text-align:center;padding:70px 0 110px;position:relative}
+.hs .kicker{display:inline-flex;gap:10px;align-items:center;color:var(--lav);font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.hs .kicker::before{content:"";width:34px;height:2px;background:var(--lav)}
+.hs .hero h1{font-size:clamp(48px,9vw,112px);font-weight:900;margin:22px 0 10px}
+.hs .hero h1 .a{color:var(--peach)}
+.hs .hero h1 em{color:var(--coral);font-style:italic}
+.hs .hero p{max-width:520px;margin:18px auto 34px;color:#c9c3cb;font-size:18px}
+.hs .btn{display:inline-block;background:var(--coral);color:#1a0b10;font-weight:700;letter-spacing:.06em;font-size:14px;padding:16px 34px;border-radius:999px;box-shadow:0 0 0 0 rgba(255,113,133,.5);transition:.3s;animation:glow 2.6s infinite}
+.hs .btn:hover{transform:translateY(-3px) scale(1.03)}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,113,133,.45)}70%{box-shadow:0 0 0 18px rgba(255,113,133,0)}100%{box-shadow:0 0 0 0 rgba(255,113,133,0)}}
+
+/* FLOATING ART */
+.hs .fl{position:absolute;pointer-events:none;animation:float 7s ease-in-out infinite}
+.hs .f1{left:3%;top:20%;width:90px}
+.hs .f2{right:5%;top:14%;width:70px;animation-delay:-2s}
+.hs .f3{left:10%;bottom:6%;width:54px;animation-delay:-4s}
+.hs .f4{right:9%;bottom:10%;width:120px;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(5deg)}}
+
+/* CONVERSATION ILLUSTRATION */
+.hs .scene{display:flex;justify-content:center;align-items:flex-end;margin:56px auto 0;max-width:560px;position:relative}
+.hs .scene svg{width:100%;height:auto;overflow:visible}
+.hs .bub{animation:pop 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.hs .bub.b2{animation-delay:-2s}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* SECTIONS */
+.hs section{padding:80px 0}
+.hs .eyebrow{color:var(--mint);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin-bottom:34px;display:flex;align-items:center;gap:14px}
+.hs .eyebrow::after{content:"";flex:1;height:1px;background:#2c2b36}
+
+.hs .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hs .topic{background:var(--card);border-radius:24px;padding:32px 24px;transition:.35s;border:1px solid transparent}
+.hs .topic:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--c)}
+.hs .topic .ic{font-size:38px;color:var(--c);display:block;margin-bottom:34px;transition:.4s}
+.hs .topic:hover .ic{transform:scale(1.25) rotate(10deg)}
+.hs .topic h3{font-size:24px}
+
+.hs .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hs .story{background:var(--card);border-radius:26px;overflow:hidden;transition:.35s;display:block}
+.hs .story:hover{transform:translateY(-8px);box-shadow:0 22px 50px -20px var(--c)}
+.hs .story .art{height:190px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:76px;color:#17141c;position:relative;overflow:hidden}
+.hs .story .art::after{content:"";position:absolute;width:170px;height:170px;border:3px solid rgba(0,0,0,.18);border-radius:50%;right:-50px;bottom:-60px}
+.hs .story .body{padding:26px}
+.hs .tag{color:var(--c);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hs .story h3{font-size:25px;margin:10px 0 12px}
+.hs .meta{color:#8d8895;font-size:14px}
+
+/* NEWSLETTER */
+.hs .news{background:var(--lav);color:#17141c;border-radius:36px;padding:70px 30px;text-align:center;position:relative;overflow:hidden}
+.hs .news h2{font-size:clamp(36px,6vw,64px);font-weight:900}
+.hs .news p{margin:14px auto 30px;max-width:460px;font-size:18px}
+.hs .news .btn{background:#17141c;color:var(--white);animation:none}
+.hs .news .btn:hover{background:var(--coral);color:#1a0b10}
+.hs .news .dec{position:absolute;font-size:90px;opacity:.25;color:#17141c}
+
+.hs footer{color:#8d8895;text-align:center;padding:40px 24px;font-size:14px}
+
+/* SCROLL ENTRANCE */
+.hs .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.hs .rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+ .hs .topics{grid-template-columns:1fr 1fr}
+ .hs .stories{grid-template-columns:1fr}
+ .hs .links a.l{display:none}
+ .hs .fl{opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hs *{animation:none!important;transition:none!important}.hs .rv{opacity:1;transform:none}}
+</style>
+</head>
+
+<body>
+<div class="hs">
+
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><span>♥</span> Heart Speak</a>
+      <div class="links">
+        <a class="l" href="#stories">Stories</a>
+        <a class="l" href="#topics">Topics</a>
+        <a class="l" href="#subscribe">Newsletter</a>
+        <a class="pill" href="YOUR-SUBSCRIBE-LINK">Subscribe</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero" id="top">
+    <svg class="fl f1" viewBox="0 0 100 100"><path d="M50 88C10 58 4 34 20 20c12-10 26-4 30 8 4-12 18-18 30-8 16 14 10 38-30 68z" fill="#FF7185"/></svg>
+    <svg class="fl f2" viewBox="0 0 100 100"><path d="M50 4l10 36 36 10-36 10-10 36-10-36L4 50l36-10z" fill="#FFBD96"/></svg>
+    <svg class="fl f3" viewBox="0 0 100 100"><path d="M50 88C10 58 4 34 20 20c12-10 26-4 30 8 4-12 18-18 30-8 16 14 10 38-30 68z" fill="none" stroke="#B99AFF" stroke-width="7"/></svg>
+    <svg class="fl f4" viewBox="0 0 120 60"><path d="M4 50l22-40 22 40 22-40 22 40 22-40" fill="none" stroke="#9CE0C0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+
+    <div class="wrap">
+      <span class="kicker">Stories of the human heart</span>
+      <h1><span class="a">Real Talk.</span><br><em>Deeper</em> Connections.</h1>
+      <p>Stories about love, relationships, dating and the psychology of being human.</p>
+      <a class="btn" href="YOUR-SUBSCRIBE-LINK">JOIN THE NEWSLETTER →</a>
+
+      <div class="scene">
+        <svg viewBox="0 0 560 300" aria-label="Two illustrated people having a conversation">
+          <ellipse cx="280" cy="286" rx="230" ry="9" fill="#1C1B24"/>
+          <circle cx="170" cy="150" r="42" fill="#FFBD96"/>
+          <path d="M128 140c0-34 28-52 56-48 22 3 30 18 28 36-18-6-44-8-84 12z" fill="#B99AFF"/>
+          <path d="M102 285c0-60 28-100 68-100s68 40 68 100z" fill="#FF7185"/>
+          <circle cx="156" cy="152" r="4" fill="#17141c"/><circle cx="184" cy="152" r="4" fill="#17141c"/>
+          <path d="M156 170q14 12 28 0" stroke="#17141c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="390" cy="150" r="42" fill="#F7F2F5" opacity=".92"/>
+          <path d="M346 150c-6-40 26-60 52-52 28 8 36 34 30 56-8-18-26-26-82-4z" fill="#9CE0C0"/>
+          <path d="M322 285c0-60 28-100 68-100s68 40 68 100z" fill="#B99AFF"/>
+          <circle cx="376" cy="154" r="4" fill="#17141c"/><circle cx="404" cy="154" r="4" fill="#17141c"/>
+          <path d="M376 172q14 12 28 0" stroke="#17141c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g class="bub"><rect x="70" y="26" width="130" height="58" rx="26" fill="#FFBD96"/><path d="M130 82l-10 24 34-22z" fill="#FFBD96"/>
+            <path d="M118 55c-10-8-4-18 3-18 4 0 6 3 7 5 1-2 3-5 7-5 7 0 13 10 3 18l-10 8z" fill="#FF7185"/></g>
+          <g class="bub b2"><rect x="340" y="14" width="150" height="58" rx="26" fill="#9CE0C0"/><path d="M420 70l10 24-34-22z" fill="#9CE0C0"/>
+            <circle cx="385" cy="43" r="5" fill="#17141c"/><circle cx="415" cy="43" r="5" fill="#17141c"/><circle cx="445" cy="43" r="5" fill="#17141c"/></g>
+          <path class="bub" d="M280 150c-26-18-30-34-20-42 8-6 16-2 20 5 4-7 12-11 20-5 10 8 6 24-20 42z" fill="#FF7185"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section id="topics">
+    <div class="wrap rv">
+      <div class="eyebrow">Explore your world</div>
+      <div class="topics">
+        <a class="topic" style="--c:var(--coral)" href="#stories"><span class="ic">♥</span><h3>Relationships</h3></a>
+        <a class="topic" style="--c:var(--peach)" href="#stories"><span class="ic">♡</span><h3>Dating</h3></a>
+        <a class="topic" style="--c:var(--lav)" href="#stories"><span class="ic">✿</span><h3>Psychology</h3></a>
+        <a class="topic" style="--c:var(--mint)" href="#stories"><span class="ic">☏</span><h3>Communication</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap rv">
+      <div class="eyebrow">The latest stories</div>
+      <div class="stories">
+        <a class="story" style="--c:var(--coral)" href="YOUR-POST-LINK">
+          <div class="art">♡</div>
+          <div class="body"><span class="tag">Relationships</span><h3>When Love Feels Different</h3><div class="meta">5 min read</div></div>
+        </a>
+        <a class="story" style="--c:var(--mint)" href="YOUR-POST-LINK">
+          <div class="art">☏</div>
+          <div class="body"><span class="tag">Communication</span><h3>The Art of Understanding Someone</h3><div class="meta">4 min read</div></div>
+        </a>
+        <a class="story" style="--c:var(--lav)" href="YOUR-POST-LINK">
+          <div class="art">✿</div>
+          <div class="body"><span class="tag">Psychology</span><h3>Why We Feel Emotionally Connected</h3><div class="meta">6 min read</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap rv">
+      <div class="news">
+        <span class="dec" style="left:5%;top:10%">♥</span><span class="dec" style="right:6%;bottom:8%">♡</span>
+        <h2>A little love<br>in your inbox.</h2>
+        <p>Thoughtful stories. Better conversations. Deeper connections.</p>
+        <a class="btn" href="YOUR-SUBSCRIBE-LINK">SUBSCRIBE FREE →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>♥ Heart Speak · Real talk about love, relationships and being human</footer>
+</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.hs .rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
